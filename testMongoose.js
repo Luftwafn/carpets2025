@@ -1,9 +1,18 @@
 const mongoose = require('mongoose');
 mongoose.connect('mongodb://127.0.0.1:27017/testMongoose2025');
 
+const rugSchema = new mongoose.Schema({ 
+  name: String 
+});
 
-const rug = mongoose.model('Carpets', { name: String });
+rugSchema.methods.show = function () {
+  console.log(`${this.name} — в магазине прямо сейчас!`);
+};
 
-const blue = new rug({ name: 'blue' });
+const Rug = mongoose.model('Carpets', rugSchema);
 
-blue.save().then(() => console.log('Ковёр сохранён!)'));
+const blue = new Rug({ name: 'Синий ковёр' });
+blue.save().then(() => {
+  console.log('Ковёр сохранён!');
+  blue.show();  // ← вот здесь сработает наш метод
+});
